@@ -1,0 +1,247 @@
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap');
+
+:root {
+  --bg-dark: #0a0f1f;
+  --card-bg: rgba(255, 255, 255, 0.05);
+  --neon-blue: #4cc9ff;
+  --text-light: #ffffff;
+  --border-glow: 0 0 15px var(--neon-blue);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Tajawal', sans-serif;
+}
+
+body {
+  background: var(--bg-dark);
+  color: var(--text-light);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+}
+
+/* HEADER */
+header {
+  width: 100%;
+  max-width: 1200px;
+  text-align: center;
+  padding: 40px 20px;
+  margin-bottom: 30px;
+}
+
+header h1 {
+  font-size: 42px;
+  font-weight: 900;
+  letter-spacing: 1.2px;
+  text-shadow: 0 0 10px var(--neon-blue);
+}
+header h2 {
+  font-size: 42px;
+  font-weight: 900;
+  letter-spacing: 1.2px;
+  text-shadow: 0 0 10px var(--neon-blue);
+}
+ h4 {
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: 1.2px;
+  text-shadow: 0 0 10px var(--neon-blue);
+}
+
+
+header p {
+  margin-top: 10px;
+  font-size: 20px;
+  opacity: 0.8;
+  font-weight: 500;
+}
+
+/* cards */
+.cards {
+  width: 100%;
+  max-width: 1100px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  margin-top: 20px;
+}
+
+.card {
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  padding: 20px;
+  border-radius: 18px;
+  border: 1px solid rgba(76, 201, 255, 0.3);
+  box-shadow: var(--border-glow);
+  transition: 0.4s ease;
+  cursor: pointer;
+}
+
+.card:hover {
+  transform: translateY(-10px) scale(1.03);
+  background: rgba(76, 201, 255, 0.12);
+}
+
+.card h3 {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.card p {
+  font-size: 16px;
+  opacity: 0.7;
+}
+
+/* BUTTONS */
+.btn {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 12px 25px;
+  background: var(--neon-blue);
+  color: var(--bg-dark);
+  font-weight: 800;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: 0.3s;
+  box-shadow: 0 0 10px var(--neon-blue);
+}
+
+.btn:hover {
+  transform: scale(1.08);
+  box-shadow: var(--border-glow);
+}
+
+/* LESSON PAGE */
+.lesson-container {
+  width: 100%;
+  max-width: 900px;
+  background: var(--card-bg);
+  padding: 35px 25px;
+  border-radius: 18px;
+  border: 1px solid rgba(76, 201, 255, 0.2);
+  box-shadow: var(--border-glow);
+  animation: show 0.5s ease;
+}
+
+.lesson-container h2 {
+  font-size: 32px;
+  font-weight: 900;
+  margin-bottom: 10px;
+  text-shadow: 0 0 8px var(--neon-blue);
+}
+
+.lesson-container p {
+  font-size: 20px;
+  opacity: 0.9;
+  line-height: 1.8;
+  margin-top: 18px;
+}
+
+.back-btn {
+  margin-top: 25px;
+  background: transparent;
+  border: 2px solid var(--neon-blue);
+  padding: 10px 30px;
+  border-radius: 8px;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  color: white;
+  transition: 0.3s;
+}
+
+.back-btn:hover {
+  background: var(--neon-blue);
+  color: var(--bg-dark);
+  box-shadow: var(--border-glow);
+}
+
+@keyframes show {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+.main-img{
+  width: 180px;
+  max-width: 60%;
+  margin-top: 15px;
+  border-radius: 12px;
+  box-shadow: 0 0 15px #4cc9ff;
+}
+/* ====== Mobile Optimization 100% ====== */
+@media (max-width: 768px) {
+  header h1 {
+    font-size: 30px;
+  }
+
+  header p {
+    font-size: 16px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+    gap: 15px;
+    padding: 10px;
+  }
+
+  .card {
+    padding: 18px;
+    font-size: 17px;
+    border-radius: 14px;
+  }
+
+  .card h3 {
+    font-size: 20px;
+  }
+
+  .card p {
+    font-size: 14px;
+  }
+
+  .main-img {
+    width: 140px;
+  }
+
+  .btn {
+    width: 100%;
+    text-align: center;
+    font-size: 16px;
+    padding: 10px 0;
+  }
+
+  .lesson-container {
+    padding: 25px 15px;
+  }
+
+  .lesson-container h2 {
+    font-size: 24px;
+  }
+
+  .lesson-container p {
+    font-size: 15px;
+  }
+
+  .back-btn {
+    width: 100%;
+    font-size: 16px;
+    padding: 10px 0;
+  }
+}
+html, body{
+  width: 100%;
+  overflow-x: hidden;
+}
+.card {
+  animation: floatUp 0.6s ease forwards;
+  opacity: 0;
+}
+
+@keyframes floatUp {
+  from {transform: translateY(25px); opacity: 0;}
+  to {transform: translateY(0); opacity: 1;}
+}
